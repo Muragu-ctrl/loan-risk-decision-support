@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - ACK Uthiru SACCO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h2>🏦 ACK Uthiru SACCO</h2>
+                <p class="tagline">Staff Portal: Management Analytics</p>
+            </div>
+            <nav class="nav">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('predict') }}">New Prediction</a>
+                <a href="{{ url_for('analytics') }}">Analytics</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container section">
+        <div class="analytics-header">
+            <h2 class="section-title" style="text-align: left; margin-bottom: 10px;">Loan Risk Analytics</h2>
+            <p>Comprehensive audit log of credit risk assessments and staff activity.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card stat-card">
+                <span class="stat-label">Total Assessments</span>
+                <span class="stat-value">{{ total }}</span>
+            </div>
+            
+            <div class="feature-card stat-card" style="border-top-color: #e74c3c;">
+                <span class="stat-label">High Risk Alerts</span>
+                <span class="stat-value">{{ high_risk_count }}</span>
+            </div>
+
+            <div class="feature-card stat-card" style="border-top-color: #2ecc71;">
+                <span class="stat-label">Avg. Loan Amount</span>
+                <span class="stat-value">KES {{ "{:,.0f}".format(avg_loan) }}</span>
+            </div>
+        </div>
+
+        <div class="analytics-table-container">
+            <div class="table-status-header">
+                <h3 style="margin: 0; color: #2c3e50;">Assessment Audit Trail</h3>
+                <div style="font-size: 0.85rem; color: #718096; font-weight: 600;">Showing All Records</div>
+            </div>
+            
+            <table class="analytics-table">
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Loan Officer</th>
+                        <th>Loan Amount</th>
+                        <th>Risk Probability</th>
+                        <th>Recommendation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pred in predictions %}
+                    <tr>
+                        <td>{{ pred.timestamp.strftime('%d %b %Y, %H:%M') }}</td>
+                        <td style="font-weight: 600; color: #1e3c72;">{{ pred.officer.username }}</td>
+                        <td>KES {{ "{:,.0f}".format(pred.loan_amount) }}</td>
+                        <td>
+                            {% set risk_pct = (pred.risk_score * 100)|round(1) %}
+                            
+                            {# Logic for selecting CSS classes from your style.css #}
+                            {% if pred.risk_score >= 0.6 %}{% set color_class = "high-risk" %}
+                            {% elif pred.risk_score >= 0.3 %}{% set color_class = "mid-risk" %}
+                            {% else %}{% set color_class = "low-risk" %}{% endif %}
+
+                            <div class="progress-container">
+                                <div class="progress-bar {{ color_class }}" 
+                                     data-percentage="{{ risk_pct }}%" 
+                                     style="width: 0%;">
+                                </div>
+                            </div>
+                            <small style="font-weight: 700; color: #4a5568;">{{ risk_pct }}%</small>
+                        </td>
+                        <td>
+                            <span class="risk-badge 
+                                {% if pred.risk_score >= 0.6 %}badge-very-high
+                                {% elif pred.risk_score >= 0.3 %}badge-high
+                                {% elif pred.risk_score >= 0.15 %}badge-moderate
+                                {% else %}badge-low{% endif %}">
+                                {{ pred.risk_label }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" style="padding: 40px; text-align: center; color: #718096;">
+                            No loan assessments found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer class="footer" style="margin-top: 5rem;">
+        <div class="container" style="text-align: center;">
+            <p>&copy; 2026 ACK Uthiru Parish Limited SACCO. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.progress-bar').forEach(bar => {
+                const targetWidth = bar.getAttribute('data-percentage');
+            
+                setTimeout(() => {
+                    bar.style.width = targetWidth;
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+ENV/
+
+# Database and Data (Crucial for your project)
+data/database.db
+*.joblib
+
+# Configuration & Secrets
+.env
+instance/
+.pytest_cache/
+
+# OS generated files
+.DS_Store
+Thumbs.db

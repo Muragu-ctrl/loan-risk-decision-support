@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Risk Assessment - ACK Uthiru Parish Limited SACCO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="header">
+    <div class="container">
+        <div class="logo">
+            <h2>🏦 ACK Uthiru SACCO</h2>
+            <p class="tagline">Staff Portal: Loan Assessment</p>
+        </div>
+        <nav class="nav">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('predict') }}" style="border-bottom: 2px solid white;">New Prediction</a>
+            <a href="{{ url_for('analytics') }}">Analytics</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </div>
+</header>
+
+    <div class="predict-container">
+        <div class="predict-header">
+            <h1>Loan Default Risk Assessment</h1>
+            <p>Enter applicant information to evaluate loan default risk using our AI-powered prediction model.</p>
+        </div>
+
+        <form action="/predict" method="POST" class="prediction-form">
+            
+            <div class="form-section">
+                <h3 class="form-section-title">Financial Information</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="Income">Annual Income (KES)</label>
+                        <input type="number" id="Income" name="Income" placeholder="e.g., 850000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="LoanAmount">Loan Amount Requested (KES)</label>
+                        <input type="number" id="LoanAmount" name="LoanAmount" placeholder="e.g., 500000" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="CreditScore">Credit Score</label>
+                        <input type="number" id="CreditScore" name="CreditScore" placeholder="300-850" min="100" max="850" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="InterestRate">Interest Rate (%)</label>
+                        <input type="number" id="InterestRate" name="InterestRate" step="0.01" placeholder="e.g., 12.5" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="LoanTerm">Loan Term (months)</label>
+                        <input type="number" id="LoanTerm" name="LoanTerm" placeholder="e.g., 60" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="DTIRatio">Debt-to-Income Ratio</label>
+                        <input type="number" id="DTIRatio" name="DTIRatio" step="0.01" placeholder="e.g., 0.35" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="NumCreditLines">Number of Credit Lines</label>
+                        <input type="number" id="NumCreditLines" name="NumCreditLines" placeholder="e.g., 3" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="MonthsEmployed">Months Employed</label>
+                        <input type="number" id="MonthsEmployed" name="MonthsEmployed" placeholder="e.g., 36" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="form-section-title">Personal Information</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="Education">Education Level</label>
+                        <select id="Education" name="Education" required>
+                            <option value="">Select Education</option>
+                            <option value="High School">High School</option>
+                            <option value="Bachelor's">Bachelor's Degree</option>
+                            <option value="Master's">Master's Degree</option>
+                            <option value="PhD">PhD</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="EmploymentType">Employment Type</label>
+                        <select id="EmploymentType" name="EmploymentType" required>
+                            <option value="">Select Employment Type</option>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Self-employed">Self-employed</option>
+                            <option value="Unemployed">Unemployed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="MaritalStatus">Marital Status</label>
+                        <select id="MaritalStatus" name="MaritalStatus" required>
+                            <option value="">Select Marital Status</option>
+                            <option value="Single">Single</option>
+                            <option value="Married">Married</option>
+                            <option value="Divorced">Divorced</option>
+                            <option value="Widowed">Widowed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="LoanPurpose">Loan Purpose</label>
+                        <select id="LoanPurpose" name="LoanPurpose" required>
+                            <option value="">Select Loan Purpose</option>
+                            <option value="Auto">Auto</option>
+                            <option value="Home">Home</option>
+                            <option value="Education">Education</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Business">Business</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="HasMortgage">Has Existing Mortgage?</label>
+                        <select id="HasMortgage" name="HasMortgage" required>
+                            <option value="">Select Option</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="HasDependents">Has Dependents?</label>
+                        <select id="HasDependents" name="HasDependents" required>
+                            <option value="">Select Option</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="HasCoSigner">Has Co-Signer?</label>
+                        <select id="HasCoSigner" name="HasCoSigner" required>
+                            <option value="">Select Option</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button">Assess Risk</button>
+        </form>
+
+        {% if risk_label %}
+        <div class="result-container">
+            <h2 class="result-title">Risk Assessment Results</h2>
+            
+            <div class="result-card {% if 'Very likely' in risk_label %}risk-very-high{% elif 'Likely' in risk_label %}risk-high{% elif 'Moderate' in risk_label %}risk-moderate{% else %}risk-low{% endif %}">
+                <div class="result-icon">
+                    {% if 'Very likely' in risk_label %}⚠️
+                    {% elif 'Likely' in risk_label %}⚡
+                    {% elif 'Moderate' in risk_label %}📊
+                    {% else %}✅
+                    {% endif %}
+                </div>
+                <h3 class="risk-label">{{ risk_label }}</h3>
+                
+                {% if probability %}
+                <div class="result-details">
+                    <div class="result-item">
+                        <span class="result-label">Default Probability:</span>
+                        <span class="result-value">{{ (probability * 100)|round(2) }}%</span>
+                    </div>
+                    
+                    {% if prediction_binary is not none %}
+                    <div class="result-item">
+                        <span class="result-label">Binary Classification:</span>
+                        <span class="result-value">{{ "Default Predicted" if prediction_binary == 1 else "No Default Predicted" }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <div class="result-actions">
+                    <a href="/predict" class="btn-secondary">New Assessment</a>
+                    <a href="/" class="btn-outline">Back to Home</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 ACK Uthiru Parish Limited SACCO. All rights reserved. | <a href="/">Home</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

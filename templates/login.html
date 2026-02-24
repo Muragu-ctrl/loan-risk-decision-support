@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login - ACK Uthiru Parish Limited SACCO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-header">
+            <h2>🏦 ACK Uthiru Parish Limited SACCO</h2>
+            <p class="subtitle">Staff Portal - Loan Default Risk Assessment System</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" class="login-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+            </div>
+
+            <div class="form-options">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="remember_me">
+                    <span>Remember me for 30 days</span>
+                </label>
+            </div>
+
+            <button type="submit" class="btn-login">
+                <span>Login to Portal</span>
+            </button>
+        </form>
+
+        <div class="security-notice">
+            <p>🔒 Secure Connection | Session timeout: 15 minutes</p>
+            <p class="warning-text">⚠️ For authorized personnel only. All access is logged.</p>
+        </div>
+    </div>
+</body>
+</html>
